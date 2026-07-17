@@ -1,19 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>StudyBuddy AI</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- PDF.js -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf_viewer.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
 </head>
+
 <body>
 
-    <h1>📚 StudyBuddy AI</h1>
+    <!-- ================= NAVBAR ================= -->
 
-    <p>Your AI PDF Doubt Solver</p>
+    <nav>
+
+        <div class="logo">
+
+            📚 StudyBuddy AI
+
+        </div>
+
+        <div class="toolbar">
+
+            <button id="openPdfBtn">
+
+                <i class="fa-solid fa-folder-open"></i>
+
+                Open PDF
+
+            </button>
+
+            <input
+                type="file"
+                id="pdfInput"
+                accept=".pdf"
+                hidden>
+
+            <button id="zoomOutBtn">
+
+                <i class="fa-solid fa-magnifying-glass-minus"></i>
+
+            </button>
+
+            <button id="zoomInBtn">
+
+                <i class="fa-solid fa-magnifying-glass-plus"></i>
+
+            </button>
+
+            <span id="zoomLevel">
+
+                140%
+
+            </span>
+
+        </div>
+
+    </nav>
+
+    <!-- ================= MAIN ================= -->
+
+    <main>
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <h3>Pages</h3>
+
+            <div id="pageList">
+
+                <p>No PDF Loaded</p>
+
+            </div>
+
+        </aside>
+
+        <!-- PDF Viewer -->
+
+        <section class="pdf-viewer">
+
+            <div class="welcome" id="welcomeScreen">
+
+                <i class="fa-solid fa-file-pdf"></i>
+
+                <h2>No PDF Opened</h2>
+
+                <p>
+                    Click Open PDF to start studying.
+                </p>
+
+            </div>
+
+            <div id="pdfContainer"></div>
+
+        </section>
+
+    </main>
+
+    <!-- ================= FLOATING MENU ================= -->
+
+    <div id="selectionMenu">
+
+        <button id="explainBtn">
+
+            ✨ Explain
+
+        </button>
+
+        <button id="copyBtn">
+
+            📋 Copy
+
+        </button>
+
+        <button id="saveNoteBtn">
+
+            📌 Save Note
+
+        </button>
+
+    </div>
+
+    <!-- ================= AI PANEL ================= -->
+
+    <div id="aiPanel">
+
+        <div class="ai-header">
+
+            <h2>
+
+                🤖 AI Explanation
+
+            </h2>
+
+            <button id="closeAiPanel">
+
+                ✖
+
+            </button>
+
+        </div>
+
+        <div id="aiContent">
+
+            Select text and click Explain.
+
+        </div>
+
+    </div>
+
+    <!-- ================= PDF INPUT ================= -->
+
+    <input
+        type="file"
+        id="hiddenPdfInput"
+        accept=".pdf"
+        hidden>
+
+    <!-- ================= SCRIPTS ================= -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf_viewer.min.js"></script>
 
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
+
 </html>
