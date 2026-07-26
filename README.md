@@ -128,26 +128,26 @@ Upload or drag-and-drop a PDF, select any text inside it, and click Explain
  How the AI Engine Works
 
 StudyBuddy AI's explanation engine (inside `app.py`, function
-`generate_explanation`) is a **rule-based, deterministic text generator**.
-It does **not** call any external AI API and needs **no API key**. Given
+`generate_explanation`) is a rule-based, deterministic text generator.
+It does not call any external AI API and needs no API key. Given
 the text you selected, it:
 
 1. Splits it into sentences and extracts likely key terms.
-2. Builds a **Simple Explanation** by rephrasing the first sentence around
+2. Builds a Simple Explanation by rephrasing the first sentence around
    the detected topic.
-3. Generates a templated **Example** and **Real World Analogy** that
+3. Generates a templated Example and Real World Analogy that
    reference the topic.
-4. Produces **Key Points** by splitting the passage into its component
+4. Produces Key Points by splitting the passage into its component
    sentences or clauses.
-5. Adds a generic but relevant **Exam Tip**.
+5. Adds a generic but relevant Exam Tip.
 
-This keeps the project **100% runnable offline**, with zero setup cost —
+This keeps the project 100% runnable offline, with zero setup cost —
 perfect for demos, coursework, or as a foundation to plug in a real
 language model later.
 
 ---
 
-## 🔌 Using a Real LLM Instead (Optional)
+ Using a Real LLM Instead (Optional)
 
 If you'd like genuinely intelligent explanations later, you only need to
 change **one function** — everything else (frontend, routes, note storage)
@@ -160,9 +160,8 @@ to any AI provider of your choice (OpenAI, Anthropic, a local model via
 Ollama, etc.), returning a dictionary in the same shape. No other file
 needs to change.
 
----
 
-## 🖼 Screenshots
+ Screenshots
 
 > Add your own screenshots here once you run the app locally.
 
@@ -171,9 +170,8 @@ needs to change.
 - `docs/screenshot-expand.png` — Expanded AI panel
 - `docs/screenshot-notes.png` — Pinned notes sidebar
 
----
 
-## 🚀 Future Scope
+Future Scope
 
 - Multi-PDF library / recently opened documents
 - Export pinned notes to Markdown or PDF
@@ -182,15 +180,6 @@ needs to change.
 - Optional real LLM integration toggle in settings
 - Persistent per-page highlight overlays that survive zoom/re-render
 
----
-
-## 🤝 Contribution Guide
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature/your-feature`
-3. Keep the frontend dependency-free (vanilla JS/CSS) unless discussed
-4. Follow the existing code style and add comments for non-obvious logic
-5. Test that the app still runs with `python app.py` before opening a PR
 6. Submit a pull request with a clear description of the change
 
 ---
