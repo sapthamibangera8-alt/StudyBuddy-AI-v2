@@ -1,16 +1,29 @@
-# Virtual Environment
-venv/
-
-# Environment Variables
-.env
-
-# Python Cache
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.Python
+env/
+venv/
+.venv/
 
-# VS Code Settings
-.vscode/
+# Flask
+instance/
+.flaskenv
 
-# Uploaded PDFs
+# Uploaded PDFs (user content, don't commit)
 uploads/*
 !uploads/.gitkeep
+
+# Saved notes (user content, don't commit)
+notes/*.json
+!notes/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Env files
+.env
