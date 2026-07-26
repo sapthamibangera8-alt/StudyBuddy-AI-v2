@@ -2,185 +2,462 @@
 
 Understand anything without leaving your notes.
 
-StudyBuddy AI is a PDF-first study companion. You open your notes as a normal
-PDF, and whenever something doesn't make sense, you select the word,
-sentence, or paragraph and click Explain. A structured, study-guide
-style explanation appears right next to the PDF — you never leave the page.
+StudyBuddy AI is a simple PDF-based study companion designed to make studying easier and less distracting.
 
-> No API key required StudyBuddy AI ships with its own lightweight,
-> offline explanation engine, so it runs out of the box with zero
-> configuration. 
+You can open your class notes or study material as a PDF and read them normally. Whenever you come across a word, sentence, or paragraph that you don't understand, just select it and click **Explain**.
 
->How the AI Engine Works
+StudyBuddy AI then shows an easy-to-understand explanation beside your PDF. You don't need to open another website, switch between tabs, or copy and paste the text into a chatbot.
 
- Overview
+The idea is simple: **your notes stay in front of you, and help is always just one click away.**
 
-Most "chat with your PDF" tools force you into a separate chatbot window,
-disconnected from the page you were actually reading. StudyBuddy AI takes
-the opposite approach:
+### No API Key Required
 
-- The PDF stays the main focus of the screen at all times.
-- Explanations open in a side panel that lives on the same page
-  never a popup, never a redirect, never a new tab.
-- Every explanation is a mini study guide: Simple Explanation, Example,
-  Real World Analogy, Key Points, and an Exam Tip — not just a wall of text.
-- You can pin any explanation as a note, and it's automatically linked
-  to the page number, the selected text, and a timestamp.
+StudyBuddy AI comes with a lightweight explanation engine that works locally. You don't need to create an account, add an API key, or configure an external AI service.
 
+This makes the project easy to set up and useful even when you're working offline.
 
-Features
+---
 
-PDF Viewer
-- Upload PDF (file picker)
-- Drag & drop PDF
-- PDF.js rendering (continuous scroll, one canvas per page)
-- Zoom in / out
-- Page navigation (prev / next / jump to page)
-- Page thumbnails in the sidebar
-- Search inside the PDF (with jump-to-result)
-- Native text selection (word, sentence, or paragraph)
-- Dark mode (default) with a light mode toggle
+## How StudyBuddy AI Works
 
-AI Study Panel
-- Floating Explain button appears on text selection
-- Response streams into a right-side panel (~25–30% width)
-- Beautifully formatted study-guide response:
-  - Selected Text
-  - Simple Explanation
-  - Example
-  - Real World Analogy
-  - Key Points
-  - Exam Tip
--  Expand — panel grows to 50% width (PDF shrinks to 50%), no new page
--  Pin Response — saves the explanation as a note (JSON, no database)
--  Pinned text stays highlighted inside the PDF
--  Ask Follow-up— keep asking questions in the same panel/thread
+Most "Chat with PDF" applications move you into a separate chat window. This can make studying harder because you constantly have to move between your notes and the explanation.
 
-Notes
-- Every pinned note stores: page number, selected text, full explanation,
-  document name, and timestamp
-- Notes are listed in the sidebar and clickable to reopen instantly
-- Stored locally as JSON — no database required
+StudyBuddy AI keeps everything together.
 
+* Your PDF remains the main part of the screen.
+* Select any word, sentence, or paragraph you want to understand.
+* Click **Explain** to get help instantly.
+* The explanation appears in a side panel next to the PDF.
+* The response is organized like a small study guide instead of a large block of text.
+* You can save useful explanations as notes and come back to them later.
+* **Every explanation is linked to the exact page and selected text where it was created.**
 
- Architecture
+### Page-Linked AI Explanations
 
-- Frontend:Plain HTML/CSS/JavaScript — no build step, no framework.
-- Backend:A single Flask app (app.py) exposing a small REST API.
-- AI: A deterministic, rule-based text engine (see below) — not a
-  wrapper around any paid API, so the whole app runs fully offline.
-- Storage: Flat JSON file (notes/notes.json) for notes, and the
-  filesystem (uploads/) for PDFs. No database engine to install or manage.
+One of the main features of StudyBuddy AI is that AI explanations stay connected to the page where the student asked the question.
 
+For example, suppose you are reading **Page 2** and select a paragraph that you don't understand. After clicking **Explain**, StudyBuddy AI generates the explanation and links it to Page 2 and the selected text.
 
-Folder Structure
+A small **AI explanation marker/link** is associated with that location. When you return to Page 2 later, you can click the marker to reopen the explanation in the side panel.
 
+The same works across different pages. If you ask a question on Page 2 and another question on Page 5, each explanation stays connected to its own page and selected content.
+
+This means students don't have to search through a long list of previous AI responses. The explanations remain connected to the notes they were created from.
+
+For example:
+
+```text
+Page 1
+ └── No saved explanations
+
+Page 2
+ ├── "What is polymorphism?"
+ │    └── AI Explanation
+ │
+ └── "What is method overriding?"
+      └── AI Explanation
+
+Page 3
+ └── "What is dynamic binding?"
+      └── AI Explanation
+
+Page 4
+ └── No saved explanations
+```
+
+This turns the PDF into an **interactive study notebook**, where explanations are stored exactly where they are useful.
+
+---
+
+## Explanation Format
+
+Each explanation contains:
+
+* **Simple Explanation** – explains the concept in easy language.
+* **Example** – gives a practical example.
+* **Real-World Analogy** – connects the concept to something familiar.
+* **Key Points** – highlights what you should remember.
+* **Exam Tip** – gives a quick point that can help during revision.
+
+You can also ask follow-up questions without leaving the same panel.
+
+---
+
+## Main Features
+
+### PDF Viewer
+
+StudyBuddy AI provides a built-in PDF reader with:
+
+* Upload PDF using a file picker
+* Drag and drop PDF files
+* PDF.js-based rendering
+* Continuous scrolling
+* Zoom in and zoom out
+* Previous and next page navigation
+* Jump directly to a page
+* Page thumbnails
+* Search within the PDF
+* Jump directly to search results
+* Select text directly from the PDF
+* Dark mode by default
+* Light mode option
+
+### AI Study Panel
+
+When you select text from your notes, an **Explain** button appears.
+
+The explanation opens in a side panel that takes around 25–30% of the screen.
+
+The panel provides:
+
+1. Selected Text
+2. Simple Explanation
+3. Example
+4. Real-World Analogy
+5. Key Points
+6. Exam Tip
+
+You can also:
+
+* **Expand** the panel when you need more space.
+* **Pin** an explanation to save it as a study note.
+* **Ask Follow-up** questions and continue the discussion in the same panel.
+* **Reopen Page-Linked Explanations** directly from the page where they were created.
+
+The PDF doesn't disappear while you're using these features, so you can easily refer back to your notes.
+
+### Page-Linked Explanation Markers
+
+When an explanation is generated, StudyBuddy AI records:
+
+* The PDF/document
+* The page number
+* The selected text
+* The explanation
+* The position of the selected content
+* The date and time
+
+The explanation is then associated with that location in the PDF.
+
+When the student returns to that page, the saved explanation can be accessed through its marker/link and reopened in the AI Study Panel.
+
+This allows multiple explanations to exist on different pages without mixing them together.
+
+---
+
+## Notes
+
+When you find an explanation that you want to remember, you can pin it.
+
+Each saved note contains:
+
+* PDF/document name
+* Page number
+* Selected text
+* Explanation
+* Selected text position
+* Date and time
+
+Saved notes appear in the sidebar, and clicking a note takes you back to the relevant page and opens the associated explanation.
+
+The notes are stored locally in a JSON file, so there is no database to install or maintain.
+
+---
+
+## Architecture
+
+StudyBuddy AI is intentionally kept simple so that it is easy to run and understand.
+
+### Frontend
+
+* HTML
+* CSS
+* JavaScript
+* PDF.js
+* Page-linked explanation markers
+* Text selection and position tracking
+
+### Backend
+
+* Python
+* Flask
+* REST API
+
+### Explanation Engine
+
+* Local rule-based text processing
+* No external AI API
+* No API key required
+* Works offline
+
+### Storage
+
+* PDFs → `uploads/`
+* Notes and page-linked explanations → `notes/notes.json`
+* No database required
+
+---
+
+## Project Structure
+
+```text
 studybudyai/
-├── app.py                 # Flask backend (routes + local AI engine)
+│
+├── app.py                  # Flask backend and explanation engine
 ├── requirements.txt        # Python dependencies
-├── README.md               # This file
+├── README.md               # Project documentation
 ├── .gitignore
+│
 ├── templates/
-│   └── index.html          # Single-page app shell
+│   └── index.html          # Main application page
+│
 ├── static/
 │   ├── css/
-│   │   └── style.css       # Dark-themed, Notion/Linear-inspired styling
+│   │   └── style.css       # Application styling
+│   │
 │   └── js/
-│       └── app.js          # PDF.js integration, selection, AI panel, notes
-├── uploads/                 # Uploaded PDFs are stored here
+│       └── app.js          # PDF viewer, selection, markers and notes
+│
+├── uploads/                # Uploaded PDF files
+│
 └── notes/
-    └── notes.json           # Pinned notes, stored as JSON (auto-created)
+    └── notes.json          # Saved notes and page-linked explanations
+```
 
+---
 
-Installation
+## Installation
 
-Requirements: Python 3.9+
+### Requirements
 
-bash
-# 1. Move into the project folder
+* Python 3.9 or later
+
+### 1. Open the project folder
+
+```bash
 cd studybudyai
+```
 
-# 2. (Recommended) Create a virtual environment
+### 2. Create a virtual environment
+
+This step is recommended but optional.
+
+**Windows:**
+
+```bash
 python -m venv venv
-source venv/bin/activate      # On Windows: venv\Scripts\activate
+venv\Scripts\activate
+```
 
-# 3. Install dependencies
+**macOS/Linux:**
+
+```bash
+python -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install the required packages
+
+```bash
 pip install -r requirements.txt
+```
 
+That's all.
 
-That's it — there is no API key to configure and no database to set
-up
+You don't need to configure an API key or install a database.
 
+---
 
-##  How to Run
+## Running the Application
+
+Start the Flask server:
 
 ```bash
 python app.py
 ```
 
-Then open your browser at:
+Then open your browser and visit:
 
+```text
 http://localhost:5000
+```
 
-Upload or drag-and-drop a PDF, select any text inside it, and click Explain
+Upload a PDF or drag one into the application.
 
+Select any text from your notes and click **Explain**.
 
- How the AI Engine Works
-
-StudyBuddy AI's explanation engine (inside `app.py`, function
-`generate_explanation`) is a rule-based, deterministic text generator.
-It does not call any external AI API and needs no API key. Given
-the text you selected, it:
-
-1. Splits it into sentences and extracts likely key terms.
-2. Builds a Simple Explanation by rephrasing the first sentence around
-   the detected topic.
-3. Generates a templated Example and Real World Analogy that
-   reference the topic.
-4. Produces Key Points by splitting the passage into its component
-   sentences or clauses.
-5. Adds a generic but relevant Exam Tip.
-
-This keeps the project 100% runnable offline, with zero setup cost —
-perfect for demos, coursework, or as a foundation to plug in a real
-language model later.
+The explanation will appear beside the PDF and can be associated with the current page for later access.
 
 ---
 
- Using a Real LLM Instead (Optional)
+## How the Explanation Engine Works
 
-If you'd like genuinely intelligent explanations later, you only need to
-change **one function** — everything else (frontend, routes, note storage)
-stays exactly the same, because the response shape is already an object
-with `simple_explanation`, `example`, `analogy`, `key_points`, and
-`exam_tip`.
+StudyBuddy AI currently uses a lightweight, rule-based explanation engine located inside `app.py`.
 
-Open `app.py` and replace the body of `generate_explanation()` with a call
-to any AI provider of your choice (OpenAI, Anthropic, a local model via
-Ollama, etc.), returning a dictionary in the same shape. No other file
-needs to change.
+The main function is:
 
+```text
+generate_explanation()
+```
 
- Screenshots
+When you select some text, the engine roughly follows these steps:
 
-> Add your own screenshots here once you run the app locally.
+### 1. Read the selected text
 
-- `docs/screenshot-viewer.png` — PDF viewer with sidebar
-- `docs/screenshot-explain.png` — Explain panel open
-- `docs/screenshot-expand.png` — Expanded AI panel
-- `docs/screenshot-notes.png` — Pinned notes sidebar
+The system receives the word, sentence, or paragraph you selected.
 
+### 2. Identify important information
 
-Future Scope
+It breaks the text into sentences and looks for important terms and topics.
 
-- Multi-PDF library / recently opened documents
-- Export pinned notes to Markdown or PDF
-- Voice-based follow-up questions
-- Collaborative notes (shared study groups)
-- Optional real LLM integration toggle in settings
-- Persistent per-page highlight overlays that survive zoom/re-render
+### 3. Create a simple explanation
 
-6. Submit a pull request with a clear description of the change
+The selected content is rephrased into easier language so that it is easier to understand.
+
+### 4. Generate an example
+
+The system creates a simple example related to the identified topic.
+
+### 5. Add a real-world analogy
+
+The concept is connected to something familiar to make it easier to remember.
+
+### 6. Extract key points
+
+Important sentences or parts of the selected content are presented as quick revision points.
+
+### 7. Add an exam tip
+
+A short revision-oriented tip is provided to help students remember the concept.
+
+### 8. Link the explanation to the PDF
+
+The system records the current document, page number, selected text, and text position.
+
+This allows the explanation to remain connected to the place where the student originally asked the question.
+
+The goal is to keep the application **simple, fast, offline, and easy to demonstrate** without depending on paid AI services.
 
 ---
 
+## Why Use a Rule-Based Engine?
+
+The current version is intentionally designed without an external AI API.
+
+This gives StudyBuddy AI a few advantages:
+
+* No API key needed
+* No API costs
+* Works offline
+* Easy to set up
+* Easy to demonstrate
+* Simple architecture
+* Good starting point for future AI integration
+
+It also means the current explanation engine is not as flexible or intelligent as a modern large language model.
+
+The project is designed so that a real AI model can be added later without rebuilding the entire application.
+
+---
+
+## Adding a Real AI Model Later
+
+If you want to make StudyBuddy AI more intelligent in the future, the explanation engine can be replaced with a real language model.
+
+For example, you could integrate:
+
+* OpenAI
+* Anthropic
+* Ollama
+* Another locally hosted model
+
+The rest of the application can remain mostly unchanged.
+
+The important part is that the AI continues to return the same structured information:
+
+```text
+simple_explanation
+example
+analogy
+key_points
+exam_tip
+```
+
+The page-linking system can continue to store the AI response together with:
+
+```text
+document
+page_number
+selected_text
+text_position
+timestamp
+```
+
+This means the AI can become more intelligent later while the existing PDF viewer, page-linked explanations, and note system remain intact.
+
+---
+
+## Screenshots
+
+Screenshots can be added after running the project locally.
+
+Suggested screenshots:
+
+```text
+docs/
+├── screenshot-viewer.png
+├── screenshot-explain.png
+├── screenshot-page-linked.png
+├── screenshot-expand.png
+└── screenshot-notes.png
+```
+
+### Suggested screenshots
+
+* PDF viewer with the sidebar
+* Selected text with the Explain button
+* Explanation panel
+* Page containing an AI explanation marker
+* Reopening a saved explanation from its page
+* Expanded explanation panel
+* Saved/pinned notes
+
+---
+
+## Future Improvements
+
+There are several ways StudyBuddy AI can be improved in future versions:
+
+* Support multiple PDFs
+* Add recently opened documents
+* Export notes as Markdown or PDF
+* Add voice-based questions
+* Add collaborative study notes
+* Add optional real AI/LLM integration
+* Add better text highlighting
+* Keep highlights after zooming or re-rendering
+* Improve page-linked explanation markers
+* Add AI-generated summaries for entire pages
+* Generate flashcards from selected content
+* Generate practice questions for exam preparation
+* Add a quiz mode based on the uploaded notes
+* Allow students to see all explanations associated with a particular page
+
+---
+
+## What Makes StudyBuddy AI Different?
+
+StudyBuddy AI is not trying to replace your notes with another chatbot.
+
+Instead, it focuses on **helping you understand what you are already reading**.
+
+You stay on the same PDF, select what you don't understand, and get the explanation right beside it.
+
+More importantly, the explanation doesn't get lost after you move to another page. **It stays connected to the exact page and text where you asked the question**, so you can return to it whenever you need it.
+
+This makes StudyBuddy AI more than just a PDF reader or chatbot. It works like an **interactive study notebook**, where your questions and explanations become part of your notes.
+
+**Read → Select → Explain → Understand → Save → Revisit**
+
+That's the idea behind StudyBuddy AI.
