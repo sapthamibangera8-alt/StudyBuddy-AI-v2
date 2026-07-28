@@ -456,6 +456,9 @@ You stay on the same PDF, select what you don't understand, and get the explanat
 
 More importantly, the explanation doesn't get lost after you move to another page. **It stays connected to the exact page and text where you asked the question**, so you can return to it whenever you need it.
 
+
+
+
 This makes StudyBuddy AI more than just a PDF reader or chatbot. It works like an **interactive study notebook**, where your questions and explanations become part of your notes.
 
 **Read → Select → Explain → Understand → Save → Revisit**
