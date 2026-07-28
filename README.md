@@ -1,4 +1,4 @@
-#StudyBuddy AI
+## StudyBuddy AI
 
 Understand anything without leaving your notes.
 
