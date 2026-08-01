@@ -1,0 +1,62 @@
+[
+  {
+    "id": "cc6f8e4b78bc433fa7dcd684c7ed61f9",
+    "page": 1,
+    "selected_text": ". Inheritance + super + Multilevel Hierarchy\nInheritance is the process where one class acquires properties and methods of another class using\nthe extends keyword. Advantages: 1. Code reusability 2. Easy maintenance 3. Supports hierarchy\nThe super keyword is used to call superclass constructor or variables. Multilevel inheritance means\na class inherits another class and becomes parent for a third class.\nclass A\n{\nint x = 10;\n}\nclass B extends A\n{\nint y = 20;\n}\nclass C extends B\n{\nint z = 30;\nvoid show()\n{\nSystem.out.println(x + y + z);\n}\n}\nclass Demo\n{\npublic static void main(String args[])\n{",
+    "response": {
+      "analogy": "Think of inheritance like a set of traffic rules — on their own they're just instructions, but together they keep the whole system (traffic, or in this case the concept) moving smoothly without collisions.",
+      "exam_tip": "When inheritance shows up in an exam, examiners usually test whether you understand WHY it works, not just the definition — so practice explaining it out loud in one or two sentences.",
+      "example": "Imagine you had to explain 'Inheritance' to a junior student using only one real scenario — you'd pick a situation where inheritance directly determines the outcome, then walk through it step by step.",
+      "key_points": [
+        ".",
+        "Inheritance + super + Multilevel Hierarchy Inheritance is the process where one class acquires properties and methods of another class using the extends keyword.",
+        "Advantages: 1.",
+        "Code reusability 2.",
+        "Easy maintenance 3."
+      ],
+      "simple_explanation": "In simple terms, this passage is explaining inheritance. . Put another way: the core idea boils down to understanding how inheritance behaves and why it matters in this context, rather than memorizing it word-for-word."
+    },
+    "document_name": "OOPS_Java_Detailed_CIE.pdf",
+    "timestamp": "2026-08-01T09:56:22.140242Z"
+  },
+  {
+    "id": "936cb9ace88a4c7cb6e696911cc6d40e",
+    "page": 2,
+    "selected_text": "Inheritance: Acquiring properties from one class (Parent class) into Another\nclass (child class) is called Inheritance. Parent class is also called as Super\nclass or Base class and Child class is also called as Sub class or Derived class.\nSuper class do not have knowledge of Sub class. But Sub class is having\nknowledge of Parent Class and Its own class.\nThe Acquiring properties from Parent class to child class are:\n▪ Instance variables of Super class can be accessible inside subclass\n▪ Methods of super class can be accessible inside sub class.\nInheritance represents the IS-A relationship which is also known as a parent-\nchild relationship.\nAdvantages of Inheritance:\n▪ Code reusability\n▪ Duplicate code is eliminated\nThe syntax of Java Inheritance\nclass Subclass-name extends Superclass-name\n{\n}\nThe extends keyword indicates that you are making a new class that derives\nfrom an existing class. The meaning of \"extends\" is to increase the\nfunctionality.\nJava Program to demonstrate Inheritance\nclass Employee{\nfloat salary=40000;\n}",
+    "response": {
+      "analogy": "Think of superclass-name like a set of traffic rules — on their own they're just instructions, but together they keep the whole system (traffic, or in this case the concept) moving smoothly without collisions.",
+      "exam_tip": "When superclass-name shows up in an exam, examiners usually test whether you understand WHY it works, not just the definition — so practice explaining it out loud in one or two sentences.",
+      "example": "Imagine you had to explain 'Superclass-name' to a junior student using only one real scenario — you'd pick a situation where superclass-name directly determines the outcome, then walk through it step by step.",
+      "key_points": [
+        "Inheritance: Acquiring properties from one class (Parent class) into Another class (child class) is called Inheritance.",
+        "Parent class is also called as Super class or Base class and Child class is also called as Sub class or Derived class.",
+        "Super class do not have knowledge of Sub class.",
+        "But Sub class is having knowledge of Parent Class and Its own class.",
+        "The Acquiring properties from Parent class to child class are: ▪ Instance variables of Super class can be accessible inside subclass ▪ Methods of super class can be accessible inside sub class."
+      ],
+      "simple_explanation": "In simple terms, this passage is explaining superclass-name. Inheritance: Acquiring properties from one class (Parent class) into Another class (child class) is called Inheritance. Put another way: the core idea boils down to understanding how superclass-name behaves and why it matters in this context, rather than memorizing it word-for-word."
+    },
+    "document_name": "JAVA-Module3-Inheritance-Interface.pdf",
+    "timestamp": "2026-08-01T09:54:29.233812Z"
+  },
+  {
+    "id": "f611d25a42be45339618392d41aab803",
+    "page": 4,
+    "selected_text": "Packages and Member Access\n❑ Classes and packages are both means of encapsulating and\ncontaining the name space and scope of variables and methods.\n❑ Packages act as containers for classes and other subordinate packages.\n❑ Classes act as containers for data and code.\n❑ The class is Java’s smallest unit of abstraction. Because of the\ninterplay between classes and packages, Java addresses four categories",
+    "response": {
+      "analogy": "Think of packages like a set of traffic rules — on their own they're just instructions, but together they keep the whole system (traffic, or in this case the concept) moving smoothly without collisions.",
+      "exam_tip": "When packages shows up in an exam, examiners usually test whether you understand WHY it works, not just the definition — so practice explaining it out loud in one or two sentences.",
+      "example": "Imagine you had to explain 'Packages' to a junior student using only one real scenario — you'd pick a situation where packages directly determines the outcome, then walk through it step by step.",
+      "key_points": [
+        "Packages and Member Access ❑ Classes and packages are both means of encapsulating and containing the name space and scope of variables and methods.",
+        "❑ Packages act as containers for classes and other subordinate packages.",
+        "❑ Classes act as containers for data and code.",
+        "❑ The class is Java’s smallest unit of abstraction.",
+        "Because of the interplay between classes and packages, Java addresses four categories"
+      ],
+      "simple_explanation": "In simple terms, this passage is explaining packages. Packages and Member Access ❑ Classes and packages are both means of encapsulating and containing the name space and scope of variables and methods. Put another way: the core idea boils down to understanding how packages behaves and why it matters in this context, rather than memorizing it word-for-word."
+    },
+    "document_name": "JAVA-Module-4-pdf.pdf",
+    "timestamp": "2026-08-01T09:50:22.128350Z"
+  }
+]

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudyBuddy AI — Understand anything without leaving your notes.</title>
+<link rel="icon" href="data:,">
+
+<!-- Styles -->
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+
+<!-- PDF.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body class="dark-theme">
+
+  <!-- ============================= NAVBAR ============================= -->
+  <header class="navbar">
+    <div class="navbar-left">
+      <span class="logo-mark">✨</span>
+      <div class="navbar-title">
+        <span class="app-name">StudyBuddy AI</span>
+        <span class="app-tagline">Understand anything without leaving your notes.</span>
+      </div>
+    </div>
+
+    <div class="navbar-center">
+      <button id="btn-upload" class="btn btn-primary">
+        <span>＋</span> Open PDF
+      </button>
+      <input type="file" id="file-input" accept="application/pdf" hidden />
+      <span id="doc-name" class="doc-name"></span>
+    </div>
+
+    <div class="navbar-right">
+      <button id="btn-notes" class="icon-btn" title="Notes">
+        📌 <span class="notes-count" id="notes-count">0</span>
+      </button>
+      <button id="btn-theme" class="icon-btn" title="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- ============================= APP BODY ============================= -->
+  <main class="app-body">
+
+    <!-- ---------------------------- SIDEBAR ---------------------------- -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-tabs">
+        <button class="sidebar-tab active" data-tab="pages">Pages</button>
+        <button class="sidebar-tab" data-tab="search">Search</button>
+        <button class="sidebar-tab" data-tab="bookmarks">Notes</button>
+      </div>
+
+      <div class="sidebar-panel" id="panel-pages">
+        <div id="thumbnail-list" class="thumbnail-list">
+          <p class="empty-hint">Open a PDF to see pages here.</p>
+        </div>
+      </div>
+
+      <div class="sidebar-panel hidden" id="panel-search">
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search inside PDF..." />
+          <button id="search-btn" class="btn btn-small">Go</button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+
+      <div class="sidebar-panel hidden" id="panel-bookmarks">
+        <div id="notes-list" class="notes-list">
+          <p class="empty-hint">Pinned explanations will appear here.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ---------------------------- PDF VIEWER ---------------------------- -->
+    <section class="pdf-section" id="pdf-section">
+
+      <div class="pdf-toolbar">
+        <div class="pdf-toolbar-left">
+          <button id="btn-prev-page" class="icon-btn" title="Previous page">◀</button>
+          <span class="page-indicator">
+            <input type="number" id="page-num-input" min="1" value="1" />
+            <span>/ <span id="page-count">0</span></span>
+          </span>
+          <button id="btn-next-page" class="icon-btn" title="Next page">▶</button>
+        </div>
+
+        <div class="pdf-toolbar-right">
+          <button id="btn-zoom-out" class="icon-btn" title="Zoom out">－</button>
+          <span id="zoom-level">100%</span>
+          <button id="btn-zoom-in" class="icon-btn" title="Zoom in">＋</button>
+        </div>
+      </div>
+
+      <div class="pdf-canvas-wrapper" id="pdf-canvas-wrapper">
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-inner">
+            <div class="dropzone-icon">📄</div>
+            <h2>Drop a PDF here</h2>
+            <p>or click "Open PDF" above to get started</p>
+          </div>
+        </div>
+        <div id="pdf-render-area" class="pdf-render-area hidden"></div>
+      </div>
+
+      <!-- Floating "✨ Explain" button, positioned dynamically on selection -->
+      <button id="explain-fab" class="explain-fab hidden">✨ Explain</button>
+    </section>
+
+    <!-- ---------------------------- AI PANEL ---------------------------- -->
+    <section class="ai-panel collapsed" id="ai-panel">
+      <div class="ai-panel-header">
+        <span class="ai-panel-title">✨ StudyBuddy Explains</span>
+        <div class="ai-panel-actions">
+          <button id="btn-expand-panel" class="icon-btn" title="Expand">⤢</button>
+          <button id="btn-close-panel" class="icon-btn" title="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="ai-panel-body" id="ai-panel-body">
+        <div class="ai-empty-state">
+          <div class="ai-empty-icon">💡</div>
+          <p>Select any word, sentence or paragraph in the PDF, then click
+            <strong>✨ Explain</strong> to see it here.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================= SAVED EXPLANATIONS (bottom bar) ============================= -->
+  <section class="saved-explanations-bar collapsed" id="saved-explanations-bar">
+    <button class="saved-explanations-header" id="saved-explanations-toggle" type="button">
+      <span class="saved-explanations-title">📚 Saved Explanations</span>
+      <span class="saved-explanations-count" id="saved-explanations-count">0</span>
+      <span class="saved-explanations-chevron" id="saved-explanations-chevron">▲</span>
+    </button>
+
+    <div class="saved-explanations-body" id="saved-explanations-body">
+      <p class="empty-hint">Explanations you generate will be saved here automatically, grouped by PDF.</p>
+    </div>
+  </section>
+
+  <!-- Toast notifications -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Scripts -->
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
