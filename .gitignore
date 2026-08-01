@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.Python
+env/
+venv/
+.venv/
+
+# Flask
+instance/
+.flaskenv
+
+# Uploaded PDFs (user content, don't commit)
+uploads/*
+!uploads/.gitkeep
+
+# Saved notes (user content, don't commit)
+notes/*.json
+!notes/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Env files
+.env
