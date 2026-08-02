@@ -464,3 +464,4 @@ This makes StudyBuddy AI more than just a PDF reader or chatbot. It works like a
 **Read → Select → Explain → Understand → Save → Revisit**
 
 That's the idea behind StudyBuddy AI.
+
